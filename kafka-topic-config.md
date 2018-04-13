@@ -22,7 +22,7 @@ El número de particiones se pueden calcular en función de una o varios factore
 * **Nivel de paralelismo** que se desea tener en las aplicaciones que utilizan el canal
 * **Throughput máximo del consumidor/productor**, capacidad máxima de los productores y consumidores de producir y consumir
 
-**Throughput del canal**: Según experiencias anteriores y de otras compañías[2]. Según el throughput del canal, se puede calcular una cantidad mínima de particiones igual a los MBps esperados, es decir:
+**Throughput del canal**: Según experiencias anteriores y de otras compañías[2]. Según el throughput del canal, se puede calcular una cantidad mínima de particiones igual a los MBps esperados, una partición por cada 1 MBps, es decir:
 
 ```
 particiones = t
@@ -59,6 +59,8 @@ p: capacidad de escritura de un productor simple
 #### Otros aspectos a tener en cuenta:
 
 Existe riesgo de **perdida** de mensajes cuando se **redimensiona** un topic donde los mensajes son publicados con **clave**. Para mitigar esta posibilidad es necesario tener en cuenta las necesidades futuras del topics.
+
+A la hora de calcular el número de topics en base al **Throughput del canal** y al **Throughput máximo del consumidor/productor** , si el canal tiene muchos picos, con el valor the througput del pico más alto
 
 
 ### Otras consideraciones
