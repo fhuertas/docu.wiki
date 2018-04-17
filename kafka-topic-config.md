@@ -66,7 +66,7 @@ A la hora de calcular el número de topics en base al **Throughput del canal** y
 ### Otras consideraciones
 
 * Ha de usarse compresión siempre que sea posible
-* El número de particiones máximas por broker, dato recomendando por confluence[1], no debe sobrepasar la siguiente  fórmula: 100 \* r \* b, Donde "b" es el número de brokers y "r" es el factor de replicación.  
+* Para evitar altas latencias en los brokers de kafka, el número de particiones máximas por broker, dato recomendando por confluence[1][3], no debe sobrepasar la siguiente  fórmula: 100 \* r \* b, Donde "b" es el número de brokers y "r" es el factor de replicación.[5]  
 * En entornos **productivos** es recomendable configurar la retención de un topic en base al tiempo. (retention.ms)
 * En entornos **pre productivos** y **desarrollo** es recomendable configurar la retención del topic en función del tamaño de retención. (retention.bytes)
 
